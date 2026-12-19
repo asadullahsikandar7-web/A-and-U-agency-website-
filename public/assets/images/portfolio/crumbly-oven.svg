@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C2D12"/><stop offset="1" stop-color="#F59E0B"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <circle cx="1360.0" cy="135.0" r="405.0" fill="#fff" opacity=".06"/>
+  <circle cx="160.0" cy="855.0" r="315.0" fill="#000" opacity=".12"/>
+  
+  <g filter="url(#sh)">
+    <rect x="150" y="120" width="980" height="700" rx="18" fill="#fff"/>
+    <rect x="150" y="120" width="980" height="44" rx="18" fill="#1F2937"/><rect x="150" y="146" width="980" height="18" fill="#1F2937"/>
+    <circle cx="176" cy="142" r="7" fill="#FF5F57"/><circle cx="198" cy="142" r="7" fill="#FEBC2E"/><circle cx="220" cy="142" r="7" fill="#28C840"/>
+    <rect x="480.0" y="132" width="320" height="20" rx="10" fill="#fff" opacity=".12"/>
+    <g transform="translate(150,164)">
+      <rect width="980" height="600" fill="#fff"/>
+      <rect width="980" height="70" fill="#FFFBEB"/>
+      <circle cx="50" cy="35" r="16" fill="#F59E0B"/><text x="78" y="43" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" fill="#1F2937">Crumbly Oven</text>
+      <rect x="560" y="28" width="60" height="12" rx="6" fill="#9CA3AF"/><rect x="640" y="28" width="60" height="12" rx="6" fill="#9CA3AF"/><rect x="720" y="28" width="60" height="12" rx="6" fill="#9CA3AF"/>
+      <rect x="840" y="20" width="110" height="32" rx="16" fill="#F59E0B"/>
+      <rect x="0" y="70" width="980" height="220" fill="#F59E0B" opacity=".14"/>
+      <text x="60" y="160" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="46" fill="#1F2937">Fresh from our oven</text>
+      <rect x="60" y="190" width="330" height="16" rx="8" fill="#9CA3AF"/><rect x="60" y="230" width="150" height="40" rx="20" fill="#1F2937"/>
+      <circle cx="790" cy="180" r="95" fill="#FDE68A"/><circle cx="790" cy="180" r="62" fill="#F59E0B"/><circle cx="760" cy="160" r="10" fill="#fff" opacity=".8"/>
+      <g><rect x="60" y="320" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="130" cy="395" r="46" fill="#FDE68A"/><circle cx="130" cy="395" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="194" y="366" width="110" height="14" rx="7" fill="#1F2937"/><rect x="194" y="392" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="194" y="418" width="70" height="28" rx="14" fill="#F59E0B"/><rect x="360" y="320" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="430" cy="395" r="46" fill="#FCA5A5"/><circle cx="430" cy="395" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="494" y="366" width="110" height="14" rx="7" fill="#1F2937"/><rect x="494" y="392" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="494" y="418" width="70" height="28" rx="14" fill="#F59E0B"/><rect x="660" y="320" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="730" cy="395" r="46" fill="#FDBA74"/><circle cx="730" cy="395" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="794" y="366" width="110" height="14" rx="7" fill="#1F2937"/><rect x="794" y="392" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="794" y="418" width="70" height="28" rx="14" fill="#F59E0B"/><rect x="60" y="485" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="130" cy="560" r="46" fill="#FCD34D"/><circle cx="130" cy="560" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="194" y="531" width="110" height="14" rx="7" fill="#1F2937"/><rect x="194" y="557" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="194" y="583" width="70" height="28" rx="14" fill="#F59E0B"/><rect x="360" y="485" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="430" cy="560" r="46" fill="#FED7AA"/><circle cx="430" cy="560" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="494" y="531" width="110" height="14" rx="7" fill="#1F2937"/><rect x="494" y="557" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="494" y="583" width="70" height="28" rx="14" fill="#F59E0B"/><rect x="660" y="485" width="270" height="150" rx="14" fill="#FFF7ED"/>
+        <circle cx="730" cy="560" r="46" fill="#FECACA"/><circle cx="730" cy="560" r="26" fill="#F59E0B" opacity=".55"/>
+        <rect x="794" y="531" width="110" height="14" rx="7" fill="#1F2937"/><rect x="794" y="557" width="60" height="12" rx="6" fill="#B45309"/>
+        <rect x="794" y="583" width="70" height="28" rx="14" fill="#F59E0B"/></g></g>
+  </g>
+  
+  <g filter="url(#sh)">
+    <rect x="1190" y="230" width="270" height="540" rx="42" fill="#0B1220"/>
+    <rect x="1202" y="242" width="246" height="516" rx="32" fill="#fff"/>
+    <g transform="translate(1202,242)"><rect width="246" height="516" fill="#fff"/><rect width="246" height="150" fill="#F59E0B" opacity=".18"/>
+    <circle cx="123" cy="80" r="44" fill="#F59E0B"/><rect x="20" y="175" width="206" height="120" rx="14" fill="#FFF7ED"/><circle cx="70" cy="235" r="34" fill="#FDBA74"/>
+    <rect x="118" y="210" width="90" height="12" rx="6" fill="#1F2937"/><rect x="118" y="232" width="50" height="10" rx="5" fill="#B45309"/>
+    <rect x="20" y="310" width="206" height="120" rx="14" fill="#FFF7ED"/><circle cx="70" cy="370" r="34" fill="#FCA5A5"/>
+    <rect x="118" y="345" width="90" height="12" rx="6" fill="#1F2937"/><rect x="118" y="367" width="50" height="10" rx="5" fill="#B45309"/>
+    <rect x="20" y="452" width="206" height="44" rx="22" fill="#1F2937"/></g>
+    <rect x="1275.0" y="250" width="100" height="22" rx="11" fill="#0B1220"/>
+  </g>
+</svg>

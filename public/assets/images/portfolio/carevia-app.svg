@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#042F2E"/><stop offset="1" stop-color="#0D9488"/></linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="30" stdDeviation="30" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#grid)"/>
+  <circle cx="1360.0" cy="135.0" r="405.0" fill="#fff" opacity=".06"/>
+  <circle cx="160.0" cy="855.0" r="315.0" fill="#000" opacity=".12"/>
+  <circle cx="800" cy="450" r="330" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/>
+  <circle cx="800" cy="450" r="250" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/>
+  
+  <g filter="url(#sh)">
+    <rect x="470" y="150" width="280" height="560" rx="42" fill="#0B1220"/>
+    <rect x="482" y="162" width="256" height="536" rx="32" fill="#fff"/>
+    <g transform="translate(482,162)"><rect width="256" height="536" fill="#F0FDFA"/>
+      <text x="22" y="70" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#64748B">Good morning</text>
+      <text x="22" y="96" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" fill="#0F172A">Book a visit</text>
+      <rect x="22" y="118" width="212" height="40" rx="20" fill="#fff" stroke="#CCFBF1"/>
+      <rect x="22" y="176" width="212" height="130" rx="20" fill="#14B8A6"/>
+      <text x="40" y="214" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="17" fill="#fff">Next appointment</text>
+      <text x="40" y="240" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#fff" opacity=".85">Tue, 10:30 AM</text>
+      <rect x="40" y="260" width="100" height="30" rx="15" fill="#fff" opacity=".25"/>
+      <circle cx="200" cy="230" r="22" fill="#fff" opacity=".3"/>
+      <rect x="22" y="326" width="100" height="90" rx="18" fill="#fff"/><circle cx="72" cy="358" r="16" fill="#99F6E4"/><rect x="44" y="388" width="56" height="9" rx="4" fill="#94A3B8"/>
+      <rect x="134" y="326" width="100" height="90" rx="18" fill="#fff"/><circle cx="184" cy="358" r="16" fill="#A5F3FC"/><rect x="156" y="388" width="56" height="9" rx="4" fill="#94A3B8"/>
+      <rect x="22" y="430" width="212" height="70" rx="18" fill="#fff"/><circle cx="56" cy="465" r="18" fill="#CCFBF1"/><rect x="86" y="452" width="110" height="10" rx="5" fill="#0F172A"/><rect x="86" y="472" width="70" height="9" rx="4" fill="#94A3B8"/></g>
+    <rect x="560.0" y="170" width="100" height="22" rx="11" fill="#0B1220"/>
+  </g>
+  
+  <g filter="url(#sh)">
+    <rect x="850" y="190" width="280" height="560" rx="42" fill="#0B1220"/>
+    <rect x="862" y="202" width="256" height="536" rx="32" fill="#fff"/>
+    <g transform="translate(862,202)"><rect width="256" height="536" fill="#fff"/>
+      <text x="22" y="80" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="20" fill="#0F172A">Choose a time</text>
+      <rect x="22" y="104" width="36" height="56" rx="12" fill="#F1F5F9"/><rect x="30" y="118" width="20" height="8" rx="4" fill="#94A3B8"/><rect x="30" y="134" width="20" height="12" rx="4" fill="#0F172A"/><rect x="66" y="104" width="36" height="56" rx="12" fill="#F1F5F9"/><rect x="74" y="118" width="20" height="8" rx="4" fill="#94A3B8"/><rect x="74" y="134" width="20" height="12" rx="4" fill="#0F172A"/><rect x="110" y="104" width="36" height="56" rx="12" fill="#14B8A6"/><rect x="118" y="118" width="20" height="8" rx="4" fill="#fff"/><rect x="118" y="134" width="20" height="12" rx="4" fill="#fff"/><rect x="154" y="104" width="36" height="56" rx="12" fill="#F1F5F9"/><rect x="162" y="118" width="20" height="8" rx="4" fill="#94A3B8"/><rect x="162" y="134" width="20" height="12" rx="4" fill="#0F172A"/><rect x="198" y="104" width="36" height="56" rx="12" fill="#F1F5F9"/><rect x="206" y="118" width="20" height="8" rx="4" fill="#94A3B8"/><rect x="206" y="134" width="20" height="12" rx="4" fill="#0F172A"/>
+      <rect x="22" y="184" width="102" height="42" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="50" y="200" width="46" height="10" rx="5" fill="#0F172A"/><rect x="132" y="184" width="102" height="42" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="160" y="200" width="46" height="10" rx="5" fill="#0F172A"/><rect x="22" y="238" width="102" height="42" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="50" y="254" width="46" height="10" rx="5" fill="#0F172A"/><rect x="132" y="238" width="102" height="42" rx="12" fill="#CCFBF1" stroke="#14B8A6"/><rect x="160" y="254" width="46" height="10" rx="5" fill="#0F172A"/><rect x="22" y="292" width="102" height="42" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="50" y="308" width="46" height="10" rx="5" fill="#0F172A"/><rect x="132" y="292" width="102" height="42" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/><rect x="160" y="308" width="46" height="10" rx="5" fill="#0F172A"/>
+      <rect x="22" y="360" width="212" height="80" rx="18" fill="#F0FDFA"/><circle cx="58" cy="400" r="22" fill="#14B8A6" opacity=".5"/><rect x="92" y="386" width="110" height="10" rx="5" fill="#0F172A"/><rect x="92" y="406" width="76" height="9" rx="4" fill="#94A3B8"/>
+      <rect x="22" y="462" width="212" height="48" rx="24" fill="#14B8A6"/><rect x="88" y="481" width="80" height="10" rx="5" fill="#fff"/></g>
+    <rect x="940.0" y="210" width="100" height="22" rx="11" fill="#0B1220"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif" fill="#fff"><text x="120" y="420" font-weight="800" font-size="54">Carevia</text><text x="120" y="462" font-size="22" opacity=".8">Clinic booking app</text></g>
+  <g transform="translate(1250,330)"><rect width="230" height="120" rx="22" fill="#fff" opacity=".12"/><text x="24" y="52" font-family="Helvetica, Arial, sans-serif" font-weight="700" font-size="22" fill="#fff">iOS &amp; Android</text><text x="24" y="86" font-family="Helvetica, Arial, sans-serif" font-size="17" fill="#fff" opacity=".75">One codebase</text></g>
+</svg>
