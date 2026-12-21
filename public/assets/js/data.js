@@ -1,7 +1,7 @@
 /* =========================================================
    SITE DATA — edit this file to update the whole website.
 
-   Content source: "A&U Digital Labs — Filled Website Requirements".
+   Content source: "Spikeora — Filled Website Requirements".
    Rules from that brief:
      • Never publish invented contact details, prices, history, statistics,
        clients, testimonials, reviews, job openings or guarantees.
@@ -12,11 +12,11 @@
    ========================================================= */
 const SITE = {
   /* ---------- Brand ---------- */
-  name: "A&U Digital Labs",
-  shortName: "A&U Digital Labs",
-  logoText: "A&U",                   // monogram shown in the logo badge until the real logo exists
-  logoImage: "",                     // PENDING: final SVG/PNG logo, e.g. "/assets/images/logo.svg"
-  tagline: "Where Creativity Meets Technology.",
+  name: "Spikeora",
+  shortName: "Spikeora",
+  logoText: "Spikeora",
+  logoImage: "/assets/images/logo.jpeg",
+  tagline: "Think Bigger. Build Smarter.",
   founded: "",                       // PENDING: year founded (do not guess)
 
   /* ---------- Contact (all PENDING: leave empty until confirmed) ---------- */
@@ -167,7 +167,7 @@ const SITE = {
   ],
 
   /* ---------- Company story, mission, vision, values (About page) ---------- */  // DRAFT
-  story: "A&U Digital Labs is a founder-led digital agency established by Uzair Anjum and Asad Ullah Sikandar. The agency brings together creative design and technology-focused development, with an ambition to help individuals and businesses turn ideas into practical digital solutions. Its service direction spans websites, applications, software, AI-related solutions, branding and digital creative work. The team's approach is to understand the need, plan the right solution and build with clarity and care.",
+  story: "Spikeora is a founder-led digital agency established by Uzair Anjum and Asad Ullah Sikandar. The agency brings together creative design and technology-focused development, with an ambition to help individuals and businesses turn ideas into practical digital solutions. Its service direction spans websites, applications, software, AI-related solutions, branding and digital creative work. The team's approach is to understand the need, plan the right solution and build with clarity and care.",
   mission: "To create practical, thoughtful digital solutions by combining creativity, technology and a clear understanding of each client's needs.",
   vision: "To grow into a trusted digital partner known for meaningful work, continuous innovation and lasting client relationships.",
   values: [
@@ -186,10 +186,10 @@ const SITE = {
   // The first 4 people also appear on the Home and About pages.
   team: [
     { name: "Uzair Anjum", role: "Co-Founder & CEO", initials: "UA", photo: "/assets/images/team/uzair.jpg",   // PENDING LinkedIn, email
-      bio: "Uzair Anjum is Co-Founder & CEO of A&U Digital Labs, helping shape the agency's creative direction and digital service vision. He focuses on building thoughtful digital experiences and guiding projects from idea to delivery.",   // DRAFT
+      bio: "Uzair Anjum is Co-Founder & CEO of Spikeora, helping shape the agency's creative direction and digital service vision. He focuses on building thoughtful digital experiences and guiding projects from idea to delivery.",   // DRAFT
       linkedin: "", email: "" },
     { name: "Asad Ullah Sikandar", role: "Co-Founder & CTO", initials: "AS", photo: "/assets/images/team/asad.jpg",  // PENDING LinkedIn, email
-      bio: "Asad Ullah Sikandar is Co-Founder & CTO of A&U Digital Labs, focused on technology, software development and AI-driven solutions. He is interested in turning practical problems into useful digital products through development, experimentation and innovation.",   // DRAFT
+      bio: "Asad Ullah Sikandar is Co-Founder & CTO of Spikeora, focused on technology, software development and AI-driven solutions. He is interested in turning practical problems into useful digital products through development, experimentation and innovation.",   // DRAFT
       linkedin: "", email: "" }
   ],
 
@@ -198,9 +198,9 @@ const SITE = {
     memberIndex: 0,   // who signs the message: position in the team list (0 = Uzair Anjum, CEO)
     headline: "Building digital solutions with creativity, clarity and purpose.",
     paragraphs: [
-      "At A&U Digital Labs, we believe technology is most valuable when it solves real problems and makes everyday work easier. Our goal is to bring creativity and technical thinking together to build useful digital experiences.",
+      "At Spikeora, we believe technology is most valuable when it solves real problems and makes everyday work easier. Our goal is to bring creativity and technical thinking together to build useful digital experiences.",
       "We are building this agency around collaboration, continuous learning and a commitment to thoughtful work. From websites and software to design and AI-powered solutions, we want to understand each project before recommending the right approach.",
-      "Thank you for considering A&U Digital Labs. We look forward to learning about your ideas and exploring how we can bring them to life."
+      "Thank you for considering Spikeora. We look forward to learning about your ideas and exploring how we can bring them to life."
     ]
   },
 

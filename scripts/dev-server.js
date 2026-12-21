@@ -1,5 +1,5 @@
 /* =========================================================
-   Local web server for the A&U Digital Labs website.
+   Local web server for the Spikeora website.
    No packages to install, only Node.js.
 
    npm start            serve the source files in public/ (for editing)
@@ -91,7 +91,7 @@ function listen(port, triesLeft) {
   });
   server.listen(port, () => {
     const url = `http://localhost:${port}`;
-    console.log(`\n  A&U Digital Labs website is running:\n\n    ${url}\n\n  Press Ctrl+C to stop.\n`);
+    console.log(`\n  Spikeora website is running:\n\n    ${url}\n\n  Press Ctrl+C to stop.\n`);
     openBrowser(url);
   });
 }

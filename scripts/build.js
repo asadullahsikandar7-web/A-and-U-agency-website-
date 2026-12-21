@@ -1,5 +1,5 @@
 /* =========================================================
-   Production build for the A&U Digital Labs website.
+   Production build for the Spikeora website.
    No packages needed. Vercel runs this automatically (npm run build).
 
    public/  ->  dist/   and on the way:

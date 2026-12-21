@@ -1,8 +1,8 @@
 {
-  "name": "au-digital-labs-website",
+  "name": "spikeora-website",
   "version": "1.0.0",
   "private": true,
-  "description": "A&U Digital Labs website. Where Creativity Meets Technology.",
+  "description": "Spikeora website. Think Bigger. Build Smarter.",
   "scripts": {
     "start": "node scripts/dev-server.js",
     "build": "node scripts/build.js",

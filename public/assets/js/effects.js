@@ -20,8 +20,8 @@
   function preloader() {
     const el = $(".preloader");
     if (!el) return;
-    const first = !sessionStorage.getItem("au-visited");
-    sessionStorage.setItem("au-visited", "1");
+    const first = !sessionStorage.getItem("spikeora-visited");
+    sessionStorage.setItem("spikeora-visited", "1");
     if (reduced || !first) el.classList.add("quick");
     const minTime = reduced || !first ? 0 : 900;
     const t0 = performance.now();
@@ -197,7 +197,7 @@
   }
 
   /* ---------------- Signature hero: particle morph ---------------- */
-  // Thousands of particles form "A&U", then morph into </>, AI and UX.
+  // Thousands of particles form "Spikeora", then morph into </>, AI and UX.
   // They scatter away from the cursor (or finger) and drift back. Click to morph.
   function particleHero() {
     const canvas = $(".morph-canvas");
@@ -206,7 +206,7 @@
     const ctx = canvas.getContext("2d");
     const label = $("[data-morph-label]");
     const SHAPES = [
-      { text: "A&U", label: "A&U Digital Labs" },
+      { text: "Spikeora", label: "Spikeora" },
       { text: "</>", label: "Development" },
       { text: "AI", label: "Artificial Intelligence" },
       { text: "UX", label: "UI/UX & Design" }

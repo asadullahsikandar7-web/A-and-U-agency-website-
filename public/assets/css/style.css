@@ -2,7 +2,7 @@
    STYLES — change brand colors in :root below.
    ========================================================= */
 :root {
-  /* A&U Digital Labs — "Midnight Tech" palette */
+  /* Spikeora — "Midnight Tech" palette */
   --navy: #101828;          /* Midnight Navy */
   --blue: #2563EB;          /* Electric Blue */
   --purple: #8B5CF6;        /* Creative Purple */
@@ -107,7 +107,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .site-header.scrolled { background: rgba(16, 24, 40, .85); backdrop-filter: blur(16px); border-color: var(--line); --header-h: 68px; }
 .nav-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; }
-.logo img { height: 40px; width: auto; }
+.logo img { display: block; flex: 0 0 40px; width: 40px; height: 40px; object-fit: cover; border-radius: 10px; }
 .logo-mark { min-width: 40px; height: 40px; padding: 0 8px; border-radius: 11px; display: grid; place-items: center; background: var(--grad); color: #fff; font-size: .95rem; letter-spacing: -.02em; }
 .logo-text b { color: var(--accent); }
 .main-nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
@@ -719,9 +719,22 @@ li.open > .mobile-sub { max-height: 3000px; }
 }
 
 /* =========================================================
-   A&U DIGITAL LABS — brand additions
+   SPIKEORA — brand additions
    ========================================================= */
-.logo-text { font-size: 1.15rem; letter-spacing: -.01em; }
+.logo-text { font-size: 1.05rem; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+.hero-x-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 84px); align-items: center; position: relative; z-index: 1; }
+.hero-copy { position: relative; z-index: 1; }
+.hero-stage { position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; }
+.hero-stage::before { content: ""; position: absolute; z-index: -1; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(37,99,235,.25), rgba(6,182,212,.08) 48%, transparent 72%); filter: blur(18px); }
+.hero-brand-art { width: min(100%, 680px); max-height: min(68vh, 620px); height: auto; object-fit: contain; filter: drop-shadow(0 24px 48px rgba(0,0,0,.24)); }
+@media (max-width: 900px) {
+  .hero-x-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero-stage { margin-top: 12px; }
+  .hero-brand-art { width: min(82%, 560px); max-height: 46vh; }
+}
+@media (max-width: 680px) {
+  .hero-brand-art { width: min(96%, 460px); max-height: 38vh; }
+}
 .hv-steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 10px; }
 .hv-steps li { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: .95rem; }
 .hv-steps span { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-size: .75rem; background: rgba(139,92,246,.18); color: var(--primary-2); }
@@ -741,6 +754,7 @@ li.open > .mobile-sub { max-height: 3000px; }
 .preloader.quick .preloader-inner { display: none; }
 .preloader.hide { opacity: 0; visibility: hidden; }
 .preloader-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.preloader-logo { width: min(360px, 80vw); height: auto; max-height: 240px; object-fit: contain; animation: pl-pop .8s cubic-bezier(.2,1.4,.4,1) both; }
 .preloader-mark { font-family: var(--font-display); font-weight: 700; font-size: 2.6rem; padding: 10px 22px; border-radius: 22px; background: var(--grad); color: #fff; box-shadow: 0 20px 60px -15px var(--purple); animation: pl-pop .8s cubic-bezier(.2,1.4,.4,1) both; }
 .preloader-name { font-family: var(--font-display); letter-spacing: .4em; text-transform: uppercase; font-size: .8rem; color: var(--muted); animation: pl-fade .8s .2s both; }
 .preloader-bar { width: 160px; height: 3px; border-radius: 3px; background: var(--line-2); overflow: hidden; margin-top: 8px; }

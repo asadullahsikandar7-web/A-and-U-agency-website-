@@ -1,4 +1,4 @@
-# A&U Digital Labs — Website
+# Spikeora — Website
 
 Where Creativity Meets Technology.
 
@@ -55,7 +55,7 @@ Links use clean URLs: `/about`, not `/about.html`.
 2. In this folder run:
    ```
    git add -A
-   git commit -m "A&U Digital Labs website"
+   git commit -m "Spikeora website"
    git remote add origin https://github.com/<your-account>/<repo-name>.git
    git push -u origin main
    ```
