@@ -130,6 +130,20 @@ const SITE = {
   whatWeDo: ["Website Development", "Web Applications", "Mobile Apps", "Software Development", "AI Solutions", "Automation",
              "Robotics & IoT", "E-commerce", "UI/UX Design", "Branding", "Graphic Design", "Video Editing", "Motion Graphics"],
 
+  /* ---------- Service bucket (the falling tags on Home & Portfolio) ---------- */
+  // [label shown on the tag, service id from services.js the tag links to]
+  serviceBucket: [
+    ["Website Development", "website-development"], ["Web Apps", "web-application-development"],
+    ["Mobile Apps", "mobile-app-development"], ["Custom Software", "software-development"],
+    ["E-commerce", "ecommerce-development"], ["AI Solutions", "ai-machine-learning"],
+    ["AI Chatbots", "ai-machine-learning"], ["Automation", "automation-robotics"],
+    ["Robotics & IoT", "automation-robotics"], ["APIs & Backend", "backend-api-database"],
+    ["Cloud & Hosting", "cloud-deployment"], ["UI/UX Design", "ui-ux-design"],
+    ["Branding", "graphic-design-branding"], ["Logo Design", "graphic-design-branding"],
+    ["Social Media Design", "social-media-designing"], ["Packaging Design", "packaging-product-design"],
+    ["Video Editing", "video-editing-creation"], ["Motion Graphics", "motion-graphics-animation"]
+  ],
+
   /* ---------- Testimonials ---------- */
   // PENDING: real, approved quotes only. Empty = section hidden.
   // { name: "Client name", role: "Role, Company", text: "Quote", rating: 5 }

@@ -409,42 +409,27 @@
         </div>`).join("");
     },
 
-    /* ---- Home: bento grid of core services, each with a live mini-visual ---- */
+    /* ---- Home: bento grid of core services, each with a photo ---- */
+    // Photos live in /assets/images/home/ (see design/photo-credits.md). Swap in your own with the same names.
     "bento": (el) => {
-      const cursor = `<svg class="vz-cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L9.6 19z" fill="#fff" stroke="#101828" stroke-width="1.2"/></svg>`;
-      const net = (() => {
-        const layers = [[45, 90, 135], [25, 68, 112, 155], [60, 120]];
-        const xs = [30, 110, 190];
-        let lines = "", nodes = "";
-        layers.forEach((ys, li) => ys.forEach((y) => {
-          if (li < layers.length - 1) layers[li + 1].forEach((y2) => {
-            lines += `<line x1="${xs[li]}" y1="${y}" x2="${xs[li + 1]}" y2="${y2}" style="animation-delay:${(Math.random() * 2).toFixed(2)}s"/>`;
-          });
-          nodes += `<circle cx="${xs[li]}" cy="${y}" r="6" style="animation-delay:${(Math.random() * 2).toFixed(2)}s"/>`;
-        }));
-        return `<svg class="vz-net" viewBox="0 0 220 180"><g class="ln">${lines}</g><g class="nd">${nodes}</g></svg>`;
-      })();
-      const V = {
-        web: `<div class="vz-browser"><div class="vz-bar"><i></i><i></i><i></i><span></span></div>
-                <div class="vz-page"><div class="vz-hero"><b></b><b></b><em></em></div><div class="vz-row"><s></s><s></s><s></s></div></div>${cursor}</div>`,
-        ai: `${net}<div class="vz-chat"><span>Thinking</span><i></i><i></i><i></i></div>`,
-        app: `<div class="vz-phone"><div class="vz-notch"></div><div class="vz-feed"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>`,
-        brand: `<div class="vz-brand"><span class="vz-aa">Aa</span><div class="vz-swatches"><i style="--c:#8B5CF6"></i><i style="--c:#2563EB"></i><i style="--c:#60A5FA"></i><i style="--c:#F8FAFC"></i></div></div>`,
-        ux: `<div class="vz-ux"><div class="vz-frame f1"></div><div class="vz-frame f2"></div><div class="vz-frame f3"></div><div class="vz-select"></div>${cursor}</div>`,
-        soft: `<div class="vz-term"><div class="vz-bar"><i></i><i></i><i></i><span>terminal</span></div>
-                <code><span class="l l1"><b>$</b> npm run build</span><span class="l l2">&#10003; modules compiled</span><span class="l l3">&#10003; all tests passed</span><span class="l l4"><b>$</b> deploy --production</span><span class="l l5">&#9679; Live</span></code></div>`
-      };
       const tiles = [
-        ["website-development", "web"], ["ai-machine-learning", "ai"], ["mobile-app-development", "app"],
-        ["graphic-design-branding", "brand"], ["ui-ux-design", "ux"], ["software-development", "soft"]
-      ].map(([id, v]) => [findService(id), v]).filter(([sv]) => sv);
+        ["website-development", "web", "web-development.webp", "Laptop on a desk showing website code"],
+        ["ai-machine-learning", "ai", "ai-solutions.webp", "Glowing 3D letters spelling AI"],
+        ["mobile-app-development", "app", "mobile-apps.webp", "Hand holding a smartphone with apps"],
+        ["graphic-design-branding", "brand", "branding.webp", "Colour swatches and brand design work"],
+        ["ui-ux-design", "ux", "ui-ux.webp", "Designer sketching app wireframes on paper"],
+        ["software-development", "soft", "software.webp", "Code editor open on a laptop"]
+      ].map(([id, area, img, alt]) => ({ sv: findService(id), area, img, alt })).filter((t) => t.sv);
       if (!tiles.length) return hideBlock(el);
-      el.innerHTML = tiles.map(([sv, v], i) => `
-        <a class="bento-tile spot reveal" href="${serviceURL(sv)}" style="grid-area:${v};--d:${(i % 3) * 90}ms">
-          <div class="tile-visual v-${v}" aria-hidden="true">${V[v]}</div>
+      el.innerHTML = tiles.map((t, i) => `
+        <a class="bento-tile spot reveal" href="${serviceURL(t.sv)}" style="grid-area:${t.area};--d:${(i % 3) * 90}ms">
+          <div class="tile-visual photo">
+            <img src="/assets/images/home/${t.img}" alt="${t.alt}" loading="lazy" decoding="async">
+            <span class="tile-chip" aria-hidden="true">${icon(t.sv.icon)}</span>
+          </div>
           <div class="tile-body">
-            <div><h3>${sv.title}</h3><p>${sv.short}</p></div>
-            <span class="tile-more">${sv.items.length} services ${icon("arrow")}</span>
+            <div><h3>${t.sv.title}</h3><p>${t.sv.short}</p></div>
+            <span class="tile-more">${t.sv.items.length} services ${icon("arrow")}</span>
           </div>
         </a>`).join("");
     },
@@ -459,12 +444,18 @@
 
     /* ---- Home: horizontal process panels ---- */
     "process-panels": (el) => {
+      const STEP_PHOTOS = [
+        ["step-discover.webp", "Team workshop with sticky notes on the wall"],
+        ["step-plan.webp", "Planning a project on a whiteboard"],
+        ["step-build.webp", "Team working together on laptops"],
+        ["step-launch.webp", "Colleagues celebrating with a high five"]
+      ];
       const steps = SITE.process || [];
       if (!steps.length) return hideBlock(el, ".hscroll");
       el.innerHTML = steps.map((p, i) => `
         <article class="hpanel spot">
           <div class="hpanel-top"><span class="hpanel-num">0${i + 1}</span><span class="hpanel-of">Step ${i + 1} of ${steps.length}</span></div>
-          <div class="hpanel-art art-${i % 4}" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="hpanel-photo"><img src="/assets/images/home/${STEP_PHOTOS[i % 4][0]}" alt="${STEP_PHOTOS[i % 4][1]}" loading="lazy" decoding="async"></div>
           <div class="hpanel-body"><h3>${p.title}</h3><p>${p.text}</p></div>
         </article>`).join("") + `
         <article class="hpanel hpanel-cta">
@@ -702,6 +693,27 @@
     },
 
     /* ---- Portfolio extras ---- */
+    /* ---- Service bucket: tags that fall, stack and can be thrown (physics in effects.js) ---- */
+    "service-bucket": (el) => {
+      const tags = (SITE.serviceBucket || []).map(([label, id]) => ({ label, s: findService(id) })).filter((t) => t.s);
+      if (!tags.length) return hideBlock(el);
+      const tone = (i) => (i % 6 === 2 ? " navy" : i % 5 === 4 ? " lilac" : "");
+      el.innerHTML = `
+        <div class="bucket-light" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="bucket-copy">
+          <span class="eyebrow light">What we do</span>
+          <h3 class="bucket-title">Imagine.<br>Create.<br><em>Evolve.</em></h3>
+          <p>Websites, apps, software, AI and design, all from one team. Go on, grab a tag and throw it.</p>
+          <a href="/services" class="btn btn-light btn-sm">Explore All Services ${icon("arrow")}</a>
+        </div>
+        <button class="bucket-reset" type="button" aria-label="Drop the tags again" title="Drop again">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+        <div class="bucket-stage" aria-hidden="true">${tags.map((t, i) =>
+          `<a class="bucket-pill${tone(i)}" href="${serviceURL(t.s)}" tabindex="-1" draggable="false">${t.label}</a>`).join("")}</div>
+        <ul class="visually-hidden">${tags.map((t) => `<li><a href="${serviceURL(t.s)}">${t.label}</a></li>`).join("")}</ul>`;
+    },
+
     "what-we-do": (el) => {
       el.innerHTML = (SITE.whatWeDo || []).map((t) => `<li>${t}</li>`).join("");
     },

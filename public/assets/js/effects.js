@@ -398,6 +398,181 @@
     update();
   }
 
+  /* ---------------- Service bucket: falling, throwable tags ---------------- */
+  // Uses the Matter.js physics engine (assets/vendor), loaded only when the bucket
+  // comes into view. Without JS or with "reduce motion", the tags show as a tidy pile.
+  let matterLoading;
+  const loadMatter = () => matterLoading || (matterLoading = window.Matter ? Promise.resolve() : new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = "/assets/vendor/matter.min.js"; sc.onload = res; sc.onerror = rej;
+    document.head.appendChild(sc);
+  }));
+
+  function serviceBucket() {
+    $$(".service-bucket").forEach((card) => {
+      const stage = $(".bucket-stage", card);
+      const pills = stage ? $$(".bucket-pill", stage) : [];
+      if (!pills.length || reduced) return;
+      const io = new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        loadMatter().then(() => bucketPhysics(card, stage, pills)).catch(() => {});
+      }, { threshold: 0.3 });
+      io.observe(card);
+    });
+  }
+
+  function bucketPhysics(card, stage, pills) {
+    const { Engine, Runner, Bodies, Body, Composite, Constraint, Events, Query } = window.Matter;
+    const engine = Engine.create();
+    engine.gravity.y = 1.15;
+    const world = engine.world;
+    card.classList.add("is-physics");
+
+    const copy = $(".bucket-copy", card);
+    const wide = () => card.clientWidth >= 760;
+    // On narrow cards the tags live below the text; on wide cards they share the card.
+    const placeStage = () => {
+      stage.style.top = wide() || !copy ? "" : `${copy.offsetTop + copy.offsetHeight + 14}px`;
+      card.classList.toggle("bucket-stacked", !wide());
+    };
+    placeStage();
+    let W = stage.clientWidth, H = stage.clientHeight, walls = [];
+    const sizes = pills.map((p) => ({ w: p.offsetWidth, h: p.offsetHeight }));
+
+    const buildWalls = () => {
+      if (walls.length) Composite.remove(world, walls);
+      const t = 400, opt = { isStatic: true, friction: 0.6 };
+      walls = [
+        Bodies.rectangle(W / 2, H + t / 2, W + t * 2, t, opt),          // floor
+        Bodies.rectangle(-t / 2, 0, t, H * 5, opt),                     // left
+        Bodies.rectangle(W + t / 2, 0, t, H * 5, opt),                  // right
+        Bodies.rectangle(W / 2, -H * 1.5 - t / 2, W + t * 2, t, opt)    // ceiling, far above
+      ];
+      // On wide cards the headline and button are a solid (invisible) block, so tags never cover
+      // them, with a slope on its right so tags slide off instead of standing up against it.
+      if (wide() && copy) {
+        const right = copy.offsetLeft + copy.offsetWidth + 24, top = copy.offsetTop - 18;
+        walls.push(Bodies.rectangle((right - 80) / 2, (top + H) / 2, right + 80, H - top, { ...opt, chamfer: { radius: 24 } }));
+        const x1 = right - 4, y1 = top + (H - top) * 0.5, x2 = right + W * 0.08, y2 = H + 4;
+        walls.push(Bodies.rectangle((x1 + x2) / 2, (y1 + y2) / 2, Math.hypot(x2 - x1, y2 - y1), 6,
+          { ...opt, friction: 0.05, angle: Math.atan2(y2 - y1, x2 - x1) }));
+      }
+      Composite.add(world, walls);
+    };
+    buildWalls();
+
+    const spawnX = (w) => (wide() ? W * 0.47 + Math.random() * (W * 0.53 - w) + w / 2 : w / 2 + Math.random() * (W - w));
+    const bodies = pills.map((el, i) => {
+      const { w, h } = sizes[i];
+      const b = Bodies.rectangle(spawnX(w), -80 - Math.random() * 160, w, h, {
+        chamfer: { radius: h / 2 }, restitution: 0.3, friction: 0.45, frictionAir: 0.014, density: 0.0018,
+        angle: (Math.random() - 0.5) * 0.9
+      });
+      b.el = el; b.w = w; b.h = h; b.live = false;
+      el.style.visibility = "hidden";
+      return b;
+    });
+
+    const paint = () => {
+      for (const b of bodies) if (b.live) {
+        b.el.style.transform = `translate(${b.position.x - b.w / 2}px, ${b.position.y - b.h / 2}px) rotate(${b.angle}rad)`;
+      }
+    };
+    Events.on(engine, "afterUpdate", paint);
+
+    // Drop the tags in one after another
+    let dropTimers = [];
+    const drop = () => {
+      dropTimers.forEach(clearTimeout);
+      dropTimers = bodies.map((b, i) => setTimeout(() => {
+        Body.setPosition(b, { x: spawnX(b.w), y: -60 - Math.random() * 120 });
+        Body.setVelocity(b, { x: (Math.random() - 0.5) * 4, y: 2 + Math.random() * 3 });
+        Body.setAngle(b, (Math.random() - 0.5) * 0.9);
+        Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.06);
+        if (!b.live) { Composite.add(world, b); b.live = true; b.el.style.visibility = ""; }
+      }, i * 95));
+    };
+
+    const runner = Runner.create();
+    Runner.run(runner, engine);
+    drop();
+
+    // Pause the simulation while the card is off screen
+    new IntersectionObserver(([en]) => { runner.enabled = en.isIntersecting; }).observe(card);
+
+    // Drag & throw (mouse, pen or finger). A tap without dragging opens the service.
+    const local = (e) => { const r = stage.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    let drag = null, startP = null, moved = 0;
+    bodies.forEach((b) => {
+      const el = b.el;
+      el.addEventListener("pointerdown", (e) => {
+        if (e.button > 0) return;
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        const p = local(e);
+        startP = p; moved = 0;
+        drag = Constraint.create({ pointA: p, bodyB: b, pointB: { x: p.x - b.position.x, y: p.y - b.position.y }, stiffness: 0.14, damping: 0.08, length: 0 });
+        Composite.add(world, drag);
+        el.classList.add("grabbing");
+        card.classList.add("is-grabbing");
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!drag || drag.bodyB !== b) return;
+        const p = local(e);
+        drag.pointA = p;
+        moved = Math.max(moved, Math.hypot(p.x - startP.x, p.y - startP.y));
+      });
+      const release = () => {
+        if (!drag || drag.bodyB !== b) return;
+        Composite.remove(world, drag);
+        drag = null;
+        el.classList.remove("grabbing");
+        card.classList.remove("is-grabbing");
+      };
+      el.addEventListener("pointerup", release);
+      el.addEventListener("pointercancel", release);
+      el.addEventListener("click", (e) => { if (moved > 6) e.preventDefault(); });
+      el.addEventListener("dragstart", (e) => e.preventDefault());
+    });
+
+    // A quick swipe of the cursor through the pile nudges the tags
+    if (finePointer) {
+      let last = null;
+      card.addEventListener("pointermove", (e) => {
+        if (drag || e.pointerType !== "mouse") return;
+        const p = local(e);
+        if (last) {
+          const dx = p.x - last.x, dy = p.y - last.y;
+          if (dx * dx + dy * dy > 30) {
+            Query.point(bodies.filter((x) => x.live), p).forEach((hit) =>
+              Body.applyForce(hit, p, { x: dx * 0.00025 * hit.mass, y: (dy * 0.00025 - 0.0015) * hit.mass }));
+          }
+        }
+        last = p;
+      });
+      card.addEventListener("pointerleave", () => { last = null; });
+    }
+
+    const reset = $(".bucket-reset", card);
+    if (reset) reset.addEventListener("click", drop);
+
+    let rt;
+    window.addEventListener("resize", () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => {
+        placeStage();
+        W = stage.clientWidth; H = stage.clientHeight;
+        buildWalls();
+        bodies.forEach((b) => {
+          if (!b.live) return;
+          const x = Math.min(W - b.w / 2, Math.max(b.w / 2, b.position.x));
+          Body.setPosition(b, { x, y: Math.min(b.position.y, H - b.h) });
+        });
+      }, 150);
+    });
+  }
+
   /* ---------------- Re-run reveal for late content ---------------- */
   // Some content (search results, filters) is added after load; make sure it is visible.
   function revealFallback() {
@@ -416,7 +591,7 @@
     // Wait a tick so main.js has rendered cards from data.js
     requestAnimationFrame(() => {
       tilt(); magnetic(); heroParallax(); revealFallback();
-      particleHero(); scrollWords(); spotlight(); hScroll(); stackCards();
+      particleHero(); scrollWords(); spotlight(); hScroll(); stackCards(); serviceBucket();
     });
   });
 })();

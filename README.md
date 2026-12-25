@@ -88,6 +88,8 @@ Almost everything is in `public/assets/js/data.js`. Edit it, save, and refresh t
 - **Portfolio:** add projects to `portfolio` (each one gets its own case-study page) and images to `public/assets/images/portfolio/`.
 - **Blog:** add posts to `blog`. The Blog menu item appears automatically.
 - **Careers:** add roles to `careers.jobs` and set `acceptingApplications: true` to show the application form.
+- **Home page photos:** the service tiles and process steps use photos in `public/assets/images/home/` (free Unsplash photos, listed in `design/photo-credits.md`). To use your own, save a photo with the same file name, ideally as `.webp` around 1200 px wide.
+- **Service bucket (the falling tags on Home and Portfolio):** edit `serviceBucket` in `data.js`. Each entry is `["Tag text", "service-id"]`; tapping a tag opens that service. The physics engine (Matter.js, MIT licence) lives in `public/assets/vendor/` and only loads when the bucket scrolls into view.
 - **Colours:** change the variables at the top of `public/assets/css/style.css`.
 
 ## Managing services
